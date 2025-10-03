@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+  db:
+    image: mongo:latest
+    container_name: oblivion_db
+    restart: unless-stopped
+    ports:
+      - "27017:27017" # MongoDB default port
+    environment:
+      MongoDB_USER: oblivion_user
+      MongoDB_PASSWORD: 123456
+      MongoDB_DB: oblivion_db
+      Mongo_Host: localhost
+      Mongo_Port: 27017
+    volumes:
+      - mongodb_data:/data/db
+
+volumes:
+  mongodb_data:
